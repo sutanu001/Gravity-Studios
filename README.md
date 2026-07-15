@@ -9,6 +9,8 @@
 
 **Gravity Studios** is a high-performance, real-time collaborative cloud IDE designed for remote developers, peer programmers, and technical teams. It integrates code editing, real-time synchronization, peer-to-peer audio communication, drawing canvases, sandboxed execution, database adapters, and interactive AI coding assistants under a unified, beautiful dark-themed environment.
 
+https://github.com/user-attachments/assets/aac52b39-7914-4eea-ac63-808fd29ed1cf
+
 ---
 
 ## 🚀 Core Architectural Features
