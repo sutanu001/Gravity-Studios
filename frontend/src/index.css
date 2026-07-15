@@ -1,0 +1,891 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-editor);
+  color: var(--text-main);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Theme definition mappings */
+
+/* 1. VS Code Dark+ (Default) */
+.theme-dark-plus {
+  --bg-editor: #1e1e1e;
+  --bg-sidebar: #252526;
+  --bg-activity: #333333;
+  --bg-status: #007acc;
+  --bg-input: #3c3c3c;
+  --bg-hover: #2a2d2e;
+  --text-main: #d4d4d4;
+  --text-muted: #858585;
+  --border-color: #3c3c3c;
+  --accent-color: #007acc;
+  --accent-hover: #0062a3;
+  --tab-active: #1e1e1e;
+  --tab-inactive: #2d2d2d;
+  --titlebar-bg: #323233;
+  --error-inline: #f48771;
+  --warn-inline: #cca700;
+  --voice-ring: #4caf50;
+  --code-font: 'Fira Code', monospace;
+}
+
+/* 2. Dracula */
+.theme-dracula {
+  --bg-editor: #282a36;
+  --bg-sidebar: #21222c;
+  --bg-activity: #191a21;
+  --bg-status: #bd93f9;
+  --bg-input: #282a36;
+  --bg-hover: #44475a;
+  --text-main: #f8f8f2;
+  --text-muted: #6272a4;
+  --border-color: #44475a;
+  --accent-color: #ff79c6;
+  --accent-hover: #ff92df;
+  --tab-active: #282a36;
+  --tab-inactive: #1e1f29;
+  --titlebar-bg: #191a21;
+  --error-inline: #ff5555;
+  --warn-inline: #ffb86c;
+  --voice-ring: #50fa7b;
+  --code-font: 'Fira Code', monospace;
+}
+
+/* 3. Monokai */
+.theme-monokai {
+  --bg-editor: #272822;
+  --bg-sidebar: #1e1f1c;
+  --bg-activity: #141411;
+  --bg-status: #f92672;
+  --bg-input: #272822;
+  --bg-hover: #3e3d32;
+  --text-main: #f8f8f2;
+  --text-muted: #75715e;
+  --border-color: #3e3d32;
+  --accent-color: #a6e22e;
+  --accent-hover: #bcf73c;
+  --tab-active: #272822;
+  --tab-inactive: #171714;
+  --titlebar-bg: #141411;
+  --error-inline: #f92672;
+  --warn-inline: #fd971f;
+  --voice-ring: #66d9ef;
+  --code-font: 'Fira Code', monospace;
+}
+
+/* 4. GitHub Dark */
+.theme-github-dark {
+  --bg-editor: #0d1117;
+  --bg-sidebar: #161b22;
+  --bg-activity: #21262d;
+  --bg-status: #21262d;
+  --bg-input: #0d1117;
+  --bg-hover: #30363d;
+  --text-main: #c9d1d9;
+  --text-muted: #8b949e;
+  --border-color: #30363d;
+  --accent-color: #1f6feb;
+  --accent-hover: #388bfd;
+  --tab-active: #0d1117;
+  --tab-inactive: #161b22;
+  --titlebar-bg: #161b22;
+  --error-inline: #f85149;
+  --warn-inline: #d29922;
+  --voice-ring: #56d364;
+  --code-font: 'Fira Code', monospace;
+}
+
+/* 5. One Dark Pro */
+.theme-one-dark {
+  --bg-editor: #282c34;
+  --bg-sidebar: #21252b;
+  --bg-activity: #1e2227;
+  --bg-status: #4b5263;
+  --bg-input: #1e2227;
+  --bg-hover: #2c313c;
+  --text-main: #abb2bf;
+  --text-muted: #5c6370;
+  --border-color: #181a1f;
+  --accent-color: #61afef;
+  --accent-hover: #7fc1f2;
+  --tab-active: #282c34;
+  --tab-inactive: #21252b;
+  --titlebar-bg: #21252b;
+  --error-inline: #e06c75;
+  --warn-inline: #d19a66;
+  --voice-ring: #98c379;
+  --code-font: 'Fira Code', monospace;
+}
+
+/* 6. VS Code Light+ */
+.theme-light-plus {
+  --bg-editor: #ffffff;
+  --bg-sidebar: #f3f3f3;
+  --bg-activity: #2c2c2c;
+  --bg-status: #007acc;
+  --bg-input: #ffffff;
+  --bg-hover: #e4e6f1;
+  --text-main: #333333;
+  --text-muted: #969696;
+  --border-color: #e4e4e7;
+  --accent-color: #007acc;
+  --accent-hover: #005a9e;
+  --tab-active: #ffffff;
+  --tab-inactive: #ececec;
+  --titlebar-bg: #dddddd;
+  --error-inline: #cd3131;
+  --warn-inline: #b52007;
+  --voice-ring: #388e3c;
+  --code-font: 'Fira Code', monospace;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Input Fields and Buttons */
+input, select, textarea {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 6px 10px;
+  outline: none;
+  font-size: 13px;
+  border-radius: 3px;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent-color);
+}
+
+button {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+}
+
+button.secondary {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+button.secondary:hover {
+  background-color: var(--bg-hover);
+}
+
+/* Authentication Page Styles */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #121212;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-card {
+  width: 420px;
+  background-color: #1e1e1e;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.auth-header {
+  display: flex;
+  background-color: #252526;
+  border-bottom: 1px solid #333333;
+}
+
+.auth-tab {
+  flex: 1;
+  text-align: center;
+  padding: 14px;
+  color: #858585;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.auth-tab.active {
+  color: #ffffff;
+  background-color: #1e1e1e;
+  border-top: 2px solid #007acc;
+}
+
+.auth-body {
+  padding: 30px;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.auth-field {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth-field label {
+  font-size: 12px;
+  color: #cccccc;
+  font-weight: 500;
+}
+
+.auth-field input {
+  padding: 10px;
+  background-color: #3c3c3c;
+  border: 1px solid #555555;
+  color: white;
+}
+
+.auth-button {
+  width: 100%;
+  padding: 11px;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.auth-error {
+  background-color: rgba(244, 135, 113, 0.1);
+  border: 1px solid #f48771;
+  color: #f48771;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+/* Home / Dashboard Project Selector */
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #1e1e1e;
+  color: white;
+  padding: 50px 10%;
+  overflow-y: auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #333333;
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+}
+
+.dashboard-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background-color: #252526;
+  border: 1px solid #333333;
+  padding: 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  border-color: #007acc;
+}
+
+.project-card h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.project-card p {
+  color: #858585;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.project-code-badge {
+  display: inline-block;
+  background-color: #333333;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-family: var(--code-font);
+  font-size: 13px;
+  color: #007acc;
+  font-weight: 600;
+}
+
+/* VS Code Workspace Layout */
+.workspace-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--bg-editor);
+  color: var(--text-main);
+}
+
+.title-bar {
+  height: 35px;
+  background-color: var(--titlebar-bg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  font-size: 12px;
+  z-index: 100;
+}
+
+.title-bar-center {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  padding: 3px 30px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.main-body {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Activity Bar Styles */
+.activity-bar {
+  width: 48px;
+  background-color: var(--bg-activity);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  border-right: 1px solid var(--border-color);
+  z-index: 50;
+}
+
+.activity-bar-top, .activity-bar-bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.activity-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-muted);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.activity-btn:hover {
+  color: var(--text-main);
+}
+
+.activity-btn.active {
+  color: var(--accent-color);
+  background-color: var(--bg-sidebar);
+}
+
+.activity-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--accent-color);
+}
+
+/* Sidebar Panel Styles */
+.sidebar-panel {
+  width: 260px;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.sidebar-title {
+  padding: 10px 15px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 38px;
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 0;
+}
+
+/* Status Bar Styles */
+.status-bar {
+  height: 22px;
+  background-color: var(--bg-status);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 11px;
+  z-index: 100;
+}
+
+.status-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  padding: 0 5px;
+  height: 22px;
+}
+
+.status-item:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* File Tree Styles */
+.file-node {
+  padding: 4px 15px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-main);
+  transition: background-color 0.15s ease;
+}
+
+.file-node:hover {
+  background-color: var(--bg-hover);
+}
+
+.file-node.active {
+  background-color: var(--border-color);
+  color: white;
+}
+
+.file-indent {
+  width: 12px;
+  display: inline-block;
+}
+
+/* Editor Container Area Styles */
+.editor-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-editor);
+  overflow: hidden;
+}
+
+/* Tab Bar */
+.editor-tabs {
+  height: 35px;
+  background-color: var(--bg-sidebar);
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.editor-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  height: 35px;
+  background-color: var(--tab-inactive);
+  border-right: 1px solid var(--border-color);
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-muted);
+  position: relative;
+  white-space: nowrap;
+}
+
+.editor-tab.active {
+  background-color: var(--tab-active);
+  color: var(--text-main);
+  border-top: 1px solid var(--accent-color);
+}
+
+.tab-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.tab-close:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-main);
+}
+
+/* Monaco container */
+.monaco-editor-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+/* Gemini Sidebar Panel Styles */
+.gemini-panel {
+  width: 300px;
+  border-left: 1px solid var(--border-color);
+  background-color: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message-bubble {
+  max-width: 85%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.message-bubble.user {
+  background-color: var(--accent-color);
+  color: white;
+  align-self: flex-end;
+}
+
+.message-bubble.ai {
+  background-color: var(--bg-hover);
+  color: var(--text-main);
+  align-self: flex-start;
+  border: 1px solid var(--border-color);
+}
+
+.chat-input-area {
+  padding: 12px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Discord Voice Control Styles */
+.voice-connection-status {
+  padding: 12px 15px;
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.voice-participant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 15px;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+.voice-avatar-container {
+  position: relative;
+}
+
+.voice-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--bg-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border: 2px solid transparent;
+  transition: border-color 0.1s ease;
+}
+
+/* Speaking glow effect */
+.voice-avatar.speaking {
+  border-color: var(--voice-ring);
+  box-shadow: 0 0 8px var(--voice-ring);
+  animation: speakingPulse 1.5s infinite;
+}
+
+@keyframes speakingPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.presence-avatars {
+  display: flex;
+  gap: 5px;
+}
+
+.presence-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #4caf50;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  border: 2px solid var(--bg-sidebar);
+}
+
+/* Diff Panel View */
+.diff-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.diff-header {
+  padding: 10px 15px;
+  background-color: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Extension sandbox frame style */
+.extension-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: white;
+}
+
+/* Error Lens custom styling overlay */
+.error-lens-container {
+  pointer-events: none;
+  background-color: transparent;
+  color: var(--error-inline);
+  font-size: 11px;
+  margin-left: 20px;
+  font-style: italic;
+}
+
+/* Custom Modal popups */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  width: 450px;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.modal-footer {
+  padding: 15px 20px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Floating profile box (right corner) */
+.floating-profiles {
+  position: absolute;
+  right: 20px;
+  top: 50px;
+  background-color: var(--bg-sidebar);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  width: 250px;
+  z-index: 200;
+  overflow: hidden;
+}
+
+.extension-item-hover:hover {
+  background-color: rgba(255,255,255,0.02) !important;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 122, 204, 0.3);
+    border-color: rgba(0, 122, 204, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 122, 204, 0.7);
+    border-color: rgba(0, 122, 204, 1);
+  }
+}
+
+@keyframes float-logo {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes vortex-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes vortex-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes core-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 35px #007acc, inset 0 0 15px rgba(255,255,255,0.6);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 50px #0098ff, inset 0 0 20px rgba(255,255,255,0.8);
+  }
+}
+
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(5deg); }
+}
+
+@keyframes text-track {
+  from {
+    letter-spacing: -2px;
+    opacity: 0;
+  }
+  to {
+    letter-spacing: 8px;
+    opacity: 1;
+  }
+}
+
+@keyframes dot-blink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}

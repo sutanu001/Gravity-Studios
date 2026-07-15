@@ -1,0 +1,44 @@
+# ========================
+# Gravity Studios .gitignore
+# ========================
+
+# --- Dependencies ---
+node_modules/
+package-lock.json
+
+# --- Environment & Secrets ---
+.env
+.env.*
+*.env
+!.env.example
+
+# --- Database Files ---
+*.db
+*.sqlite
+*.sqlite3
+cllab_fallback_db.json
+
+# --- Temporary Workspace Files ---
+backend/temp_workspaces/
+
+# --- Build Output ---
+frontend/dist/
+
+# --- OS Generated Files ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Logs ---
+*.log
+npm-debug.log*
+
+# --- Misc ---
+.cache/
